@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yury Tomaz — Currículo</title>
+<style>
+  :root {
+    --ink: #1b1b1b;
+    --muted: #5c5c5c;
+    --rule: #cfcfcf;
+    --link: #1b1b1b;
+    --accent: #111;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; background: #ededed; }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.42;
+    font-size: 13px;
+  }
+
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: flex-end;
+    max-width: 820px; margin: 0 auto; padding: 14px 0 0;
+  }
+  .print-btn {
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    color: #fff; background: var(--accent); border: none; border-radius: 6px;
+    padding: 9px 16px; cursor: pointer; transition: opacity .15s ease;
+  }
+  .print-btn:hover { opacity: .82; }
+  .print-btn:focus-visible { outline: 2px solid #555; outline-offset: 2px; }
+
+  /* Sheet */
+  .sheet {
+    max-width: 820px; margin: 12px auto 48px; background: #fff;
+    padding: 44px 52px; box-shadow: 0 1px 4px rgba(0,0,0,.08), 0 8px 28px rgba(0,0,0,.08);
+  }
+
+  /* Header (centered) */
+  header { text-align: center; margin-bottom: 6px; }
+  header h1 {
+    font-size: 27px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; margin: 0 0 5px;
+  }
+  .tagline { font-size: 13px; margin: 0 0 4px; }
+  .tagline .sep, .contact .sep { color: var(--muted); margin: 0 5px; }
+  .contact { font-size: 12.5px; margin: 0 0 4px; }
+  .langs { font-size: 12.5px; margin: 0; }
+  .langs strong { font-weight: 700; }
+
+  /* Section headers */
+  h2 {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .12em; margin: 20px 0 10px;
+    padding-bottom: 4px; border-bottom: 1px solid var(--rule);
+  }
+
+  /* Skills: 2-column grid */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; row-gap: 7px; }
+  .skills p { margin: 0; font-size: 12.5px; }
+  .skills strong { font-weight: 700; }
+
+  /* Experience */
+  .job { margin-bottom: 11px; }
+  .job:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
+  .company { font-weight: 700; font-size: 13px; }
+  .dates { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .role { font-style: italic; font-size: 12.5px; margin: 1px 0 3px; }
+  .role .loc { font-style: italic; color: var(--muted); white-space: nowrap; }
+  .desc { font-size: 12.5px; margin: 0; }
+
+  /* Key Projects: 2-column grid */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; row-gap: 12px; }
+  .project .prow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .project .ptitle { font-weight: 700; font-size: 12.5px; }
+  .project .ptag { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .project .pdesc { font-size: 12px; margin: 2px 0 0; }
+
+  /* Education */
+  .edu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin-bottom: 4px; font-size: 12.5px; }
+  .edu-row .degree { font-weight: 700; }
+  .edu-row .inst { font-weight: 400; }
+  .edu-row .years { color: var(--muted); white-space: nowrap; }
+
+  footer { margin-top: 16px; text-align: right; font-size: 11px; color: var(--muted); font-style: italic; }
+
+  /* Print */
+  @media print {
+    @page { size: A4; margin: 13mm 14mm; }
+    html, body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    a { color: #000 !important; }
+    .job, .edu-row, .project { page-break-inside: avoid; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <h1>Yury Tomaz</h1>
+      <p class="tagline">Engenheiro de Software, Arquitetura Backend &amp; Sistemas Distribuídos <span class="sep">&bull;</span> Campinas, Brasil</p>
+      <p class="contact">
+        <a href="mailto:contato@yurytomaz.me">contato@yurytomaz.me</a> <span class="sep">&bull;</span>
+        <a href="https://github.com/yury-tomaz">github.com/yury-tomaz</a> <span class="sep">&bull;</span>
+        <a href="https://linkedin.com/in/yury-tomaz">linkedin.com/in/yury-tomaz</a>
+      </p>
+      <p class="langs"><strong>Idiomas:</strong> Português (Nativo), Inglês (Técnico)</p>
+    </header>
+
+    <h2>Competências Técnicas</h2>
+    <div class="skills">
+      <p><strong>Linguagens &amp; Core:</strong> Node.js (NestJS, Fastify), TypeScript, JavaScript (ES6+), Java (Spring Boot), PHP</p>
+      <p><strong>Arquitetura &amp; Backend:</strong> Microsserviços, Sistemas Distribuídos, System Design, APIs REST, Integrações SOAP/XML, Design Patterns, Performance &amp; Escalabilidade</p>
+      <p><strong>Mensageria, Regras &amp; Orquestração:</strong> RabbitMQ, Azure Service Bus, Camunda, Drools, easy-rules</p>
+      <p><strong>DevOps &amp; Cloud:</strong> AWS, Microsoft Azure, Hetzner Cloud, Terraform, Ansible, GitHub Actions, CI/CD, GitOps, Infraestrutura como Código</p>
+      <p><strong>Bancos de Dados:</strong> PostgreSQL, MySQL</p>
+    </div>
+
+    <h2>Experiência</h2>
+
+    <div class="job">
+      <div class="row"><span class="company">NectarLabs</span><span class="dates">06/2025 – Atual</span></div>
+      <div class="role">Engenheiro de Software <span class="loc">Campinas, SP</span></div>
+      <p class="desc">Desenvolvimento de plataforma MVNO e implantação de infraestrutura e DevOps do zero, além de mentoria técnica e decisões de arquitetura.</p>
+    </div>
+
+    <div class="job">
+      <div class="row"><span class="company">AMcom</span><span class="dates">03/2024 – 06/2025</span></div>
+      <div class="role">Engenheiro de Software <span class="loc">Blumenau, SC</span></div>
+      <p class="desc">Desenvolvimento de plataforma de autorizações e guias médicas no padrão TISS, em arquitetura de microsserviços (on-premise + Azure). Alocado na Unimed São José do Rio Preto.</p>
+    </div>
+
+    <div class="job">
+      <div class="row"><span class="company">IvrimConsulting</span><span class="dates">02/2023 – 02/2024</span></div>
+      <div class="role">Back End Developer <span class="loc">Campinas, SP</span></div>
+      <p class="desc">Desenvolvimento do módulo de cobrança automatizada de plataforma SaaS de BPO Financeiro, atendendo redes de varejo, facilities e estacionamentos.</p>
+    </div>
+
+    <div class="job">
+      <div class="row"><span class="company">ZAON</span><span class="dates">02/2022 – 01/2023</span></div>
+      <div class="role">Back End Developer <span class="loc">Campinas, SP</span></div>
+      <p class="desc">Desenvolvimento de temas e plugins customizados em PHP para WordPress e introdução de boas práticas de engenharia (Git, CI/CD, code review) em agência digital focada no agronegócio.</p>
+    </div>
+
+    <div class="job">
+      <div class="row"><span class="company">Code Writers</span><span class="dates">01/2021 – 12/2021</span></div>
+      <div class="role">Back End Developer <span class="loc">Campinas, SP</span></div>
+      <p class="desc">Desenvolvimento do backend de plataforma de streaming de vídeo sob demanda em Spring Boot, com API REST, autenticação JWT e pipeline de vídeo na AWS.</p>
+    </div>
+
+    <div class="job">
+      <div class="row"><span class="company">Laboom Brinquedos</span><span class="dates">06/2019 – 11/2020</span></div>
+      <div class="role">Back End Developer</div>
+      <p class="desc">Desenvolvimento de sistema de customização de produtos integrado ao Magento 2, com integrações a CRM local e automação de publicação em marketplaces (Mercado Livre, B2W).</p>
+    </div>
+
+    <h2>Projetos em Destaque</h2>
+    <div class="projects">
+      <div class="project">
+        <div class="prow"><span class="ptitle">Plataforma MVNO</span><span class="ptag">Terraform · Ansible · AWS/Hetzner</span></div>
+        <p class="pdesc">Plataforma que permite a empresas lançarem suas próprias operadoras virtuais de telefonia. Infraestrutura provisionada do zero com IaC (Terraform + Ansible) e CI/CD GitOps; portabilidade e ativação de SIM/eSIM via aplicativo, com integração à TIP Brasil.</p>
+      </div>
+      <div class="project">
+        <div class="prow"><span class="ptitle">Autorizações Médicas TISS</span><span class="ptag">Microsserviços · Azure · SOAP/XML</span></div>
+        <p class="pdesc">Plataforma no padrão TISS que substituiu o sistema legado crítico de uma operadora de saúde com ~700 mil beneficiários. Módulos de elegibilidade, autorização e execução de guias, integração SOAP/XML com o legado e mensageria assíncrona via Azure Service Bus.</p>
+      </div>
+      <div class="project">
+        <div class="prow"><span class="ptitle">Motor de Cobrança BPO</span><span class="ptag">RabbitMQ · Twilio · ERP/Serasa</span></div>
+        <p class="pdesc">Motor de régua de cobrança parametrizável de um SaaS de BPO Financeiro, com workflows customizáveis por cliente (e-mail, WhatsApp, Twilio). Processamento assíncrono de dezenas de milhares de cobranças/mês com RabbitMQ e integrações com ERP OMIE e bureaus de crédito (Serasa).</p>
+      </div>
+    </div>
+
+    <h2>Formação Acadêmica</h2>
+    <div class="edu-row">
+      <span><span class="degree">Bacharelado, Engenharia de Software</span> — <span class="inst">UNINTER</span></span>
+      <span class="years">2020 – 2024</span>
+    </div>
+    <div class="edu-row">
+      <span><span class="degree">Curso Técnico, Desenvolvimento Web</span> — <span class="inst">People</span></span>
+      <span class="years">2012 – 2014</span>
+    </div>
+
+    <footer>Última atualização: junho de 2026</footer>
+  </main>
+
+</body>
+</html>
